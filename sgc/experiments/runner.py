@@ -12,7 +12,7 @@ def run_experiment(
     loss_fn, # update parameters
     metrics, # all metrics we wanna track
     benchmarks,
-    monitor, # used to track model performance
+    monitor, # used to track model performance and store best checkpoint
     epochs,
     patience,
     device,
@@ -54,5 +54,16 @@ def run_experiment(
     )
 
     results["training"] = training_results
+
+    return results
+
+def run_experiments(seeds, **kwargs):
+    results = []
+
+    for seed in seeds:
+        print(f"\nRunning experiment with seed {seed}")
+
+        result = run_experiment(seed=seed, **kwargs)
+        results.append(result)
 
     return results

@@ -8,7 +8,7 @@ from data.preprocessing import (
 
 )
 from data.dataloader import create_dataloader
-from experiments.runner import run_experiment
+from experiments.runner import run_experiments
 
 from modules.projections import Linear
 from modules.composition import Sequential
@@ -21,7 +21,7 @@ from evaluation.benchmarks import count_parameters
 DATASET_NAME = "california_housing"
 MODEL_NAME = "MLP"
 
-SEED = 42
+SEEDS = [42]
 BATCH_SIZE = 128
 LEARNING_RATE = 0.001
 EPOCHS = 100
@@ -75,7 +75,7 @@ def optimizer_fn(parameters):
     )
     
 def main():
-    results = run_experiment(
+    results = run_experiments(
         model_fn=model_fn,
         optimizer_fn=optimizer_fn,
         dataloader_fn=dataloader_fn,
@@ -88,7 +88,7 @@ def main():
         epochs=EPOCHS,
         patience=PATIENCE,
         device=DEVICE,
-        seed=SEED,
+        seeds=SEEDS,
         mode="min"
     )
 
