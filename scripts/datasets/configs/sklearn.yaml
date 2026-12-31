@@ -1,0 +1,24 @@
+datasets:
+  california_housing:
+    loader: fetch_california_housing
+    hub_name: california-housing
+
+    task: regression
+
+    feature_columns:
+      - MedInc
+      - HouseAge
+      - AveRooms
+      - AveBedrms
+      - Population
+      - AveOccup
+      - Latitude
+      - Longitude
+
+    target_columns:
+      - MedHouseVal
+
+    invalid_values: reject
+
+    private: false
+    split_name: full
